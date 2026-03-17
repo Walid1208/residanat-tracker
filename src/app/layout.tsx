@@ -5,6 +5,7 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { TimerWidget } from "@/components/timer-widget";
 import { GlobalProviders } from "@/components/global-providers";
+import { PinGate } from "@/components/pin-gate";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -32,17 +33,19 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} font-sans antialiased`}>
-        <div className="flex min-h-screen">
-          <Sidebar />
-          <main className="flex-1 pb-20 md:pb-0 md:ml-64">
-            <div className="container mx-auto max-w-6xl px-4 py-6">
-              {children}
-            </div>
-          </main>
-          <MobileNav />
-          <TimerWidget />
-          <GlobalProviders />
-        </div>
+        <PinGate>
+          <div className="flex min-h-screen">
+            <Sidebar />
+            <main className="flex-1 pb-20 md:pb-0 md:ml-64">
+              <div className="container mx-auto max-w-6xl px-4 py-6">
+                {children}
+              </div>
+            </main>
+            <MobileNav />
+            <TimerWidget />
+            <GlobalProviders />
+          </div>
+        </PinGate>
       </body>
     </html>
   );
